@@ -1,0 +1,69 @@
+import React from 'react';
+import { PROJECTS } from '../constants';
+import { Globe, ArrowRight } from 'lucide-react';
+
+const Projects: React.FC = () => {
+  return (
+    <section id="projects" className="py-16 max-w-5xl mx-auto px-6">
+      {/* Section Header */}
+      <div className="flex justify-between items-center mb-12 w-full">
+        <div className="flex items-center gap-4 w-2/3">
+          <h2 className="text-3xl font-medium text-header">
+            <span className="text-primary">#</span>Projects
+          </h2>
+          <div className="h-[1px] bg-primary w-1/3 md:w-1/2"></div>
+        </div>
+        <a href="#projects" className="text-header hover:text-primary transition-colors flex items-center gap-2 text-sm">
+          View all <ArrowRight size={16} />
+        </a>
+      </div>
+
+      {/* Project Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {PROJECTS.map((project, index) => (
+          <div key={index} className="border border-secondary bg-surface/30 hover:transform hover:-translate-y-1 transition-all duration-300">
+            {/* Project Image */}
+            <div className="h-48 overflow-hidden border-b border-secondary relative group">
+              <img 
+                src={project.image} 
+                alt={project.title} 
+                className="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500"
+              />
+              <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </div>
+            
+            {/* Tech Stack */}
+            <div className="border-b border-secondary p-2 flex flex-wrap gap-2 text-sm text-secondary bg-background/50">
+              {project.tags.map((tag) => (
+                <span key={tag} className="text-xs">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            {/* Content */}
+            <div className="p-4 space-y-4">
+              <h3 className="text-2xl font-medium text-header">{project.title}</h3>
+              <p className="text-secondary text-sm line-clamp-3">
+                {project.description}
+              </p>
+              
+              <div className="pt-2">
+                <a 
+                  href={project.link} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 border border-primary text-header text-sm hover:bg-primary/20 transition-colors"
+                >
+                  Live <Globe size={14} />
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default Projects;
