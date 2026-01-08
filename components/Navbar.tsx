@@ -2,7 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { NAV_LINKS } from '../constants';
 import { Menu, X, Terminal, Sun, Moon } from 'lucide-react';
 
-const Navbar: React.FC = () => {
+interface NavbarProps {
+  onDoNotClick: () => void;
+}
+
+const Navbar: React.FC<NavbarProps> = ({ onDoNotClick }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isDark, setIsDark] = useState(true);
 
@@ -47,6 +51,18 @@ const Navbar: React.FC = () => {
     }
   };
 
+  const DoNotClickButton = () => (
+    <button 
+      onClick={() => {
+        setIsOpen(false);
+        onDoNotClick();
+      }}
+      className="px-4 py-1.5 rounded-full bg-gradient-to-r from-red-600 to-orange-600 text-white font-bold text-sm shadow-[0_0_15px_rgba(239,68,68,0.5)] hover:shadow-[0_0_25px_rgba(239,68,68,0.8)] hover:scale-105 transition-all duration-300 animate-pulse hover:animate-none whitespace-nowrap"
+    >
+      Dont click
+    </button>
+  );
+
   return (
     <nav className="fixed top-0 w-full bg-background/95 backdrop-blur-sm z-50 pt-6 pb-4 px-6 md:px-12 transition-colors duration-300">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
@@ -57,19 +73,22 @@ const Navbar: React.FC = () => {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
-          <ul className="flex gap-8">
-            {NAV_LINKS.map((link) => (
-              <li key={link.name}>
-                <a 
-                  href={link.href} 
-                  onClick={(e) => handleScroll(e, link.href)}
-                  className="text-secondary hover:text-header transition-colors duration-200 cursor-pointer"
-                >
-                  <span className="text-primary">#</span>{link.name}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="flex items-center gap-6">
+            <DoNotClickButton />
+            <ul className="flex gap-8">
+              {NAV_LINKS.map((link) => (
+                <li key={link.name}>
+                  <a 
+                    href={link.href} 
+                    onClick={(e) => handleScroll(e, link.href)}
+                    className="text-secondary hover:text-header transition-colors duration-200 cursor-pointer"
+                  >
+                    <span className="text-primary">#</span>{link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
           
           {/* Theme Toggle Desktop */}
           <button 
@@ -100,13 +119,16 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Nav */}
       {isOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-background border-b border-surface p-4 flex flex-col gap-4 shadow-lg">
+        <div className="md:hidden absolute top-full left-0 w-full bg-background border-b border-surface p-4 flex flex-col gap-4 shadow-lg items-start">
+           <div className="mb-2">
+             <DoNotClickButton />
+           </div>
            {NAV_LINKS.map((link) => (
             <a 
               key={link.name}
               href={link.href} 
               onClick={(e) => handleScroll(e, link.href)}
-              className="text-secondary hover:text-header transition-colors duration-200 block py-2"
+              className="text-secondary hover:text-header transition-colors duration-200 block py-2 w-full"
             >
               <span className="text-primary">#</span>{link.name}
             </a>

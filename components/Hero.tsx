@@ -3,6 +3,21 @@ import { QUOTE } from '../constants';
 import { MessageSquareQuote, Cpu } from 'lucide-react';
 
 const Hero: React.FC = () => {
+  const scrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const element = document.getElementById('contact');
+    if (element) {
+        const headerOffset = 100;
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.scrollY - headerOffset;
+
+        window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth"
+        });
+    }
+  };
+
   return (
     <section id="home" className="pt-32 pb-16 min-h-screen flex flex-col justify-center max-w-5xl mx-auto px-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
@@ -17,7 +32,11 @@ const Hero: React.FC = () => {
             At 17, I'm exploring the intersection of human creativity and artificial intelligence.
           </p>
           
-          <a href="#contact" className="inline-block px-6 py-2 border border-primary text-header hover:bg-primary/10 transition-colors font-medium mt-4">
+          <a 
+            href="#contact" 
+            onClick={scrollToContact}
+            className="inline-block px-6 py-2 border border-primary text-header hover:bg-primary/10 transition-colors font-medium mt-4 cursor-pointer"
+          >
             Contact me !!
           </a>
         </div>

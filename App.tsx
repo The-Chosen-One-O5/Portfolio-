@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
 import Hero from './components/Hero';
@@ -7,8 +7,11 @@ import Skills from './components/Skills';
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import DoNotClickOverlay from './components/DoNotClickOverlay';
 
 const App: React.FC = () => {
+  const [showDoNotClick, setShowDoNotClick] = useState(false);
+
   return (
     <div className="min-h-screen bg-background text-secondary font-mono relative overflow-hidden">
         {/* Background Textures/Dots */}
@@ -21,7 +24,9 @@ const App: React.FC = () => {
              {[...Array(16)].map((_,i) => <div key={i} className="w-1 h-1 bg-secondary rounded-full"></div>)}
         </div>
 
-        <Navbar />
+        {showDoNotClick && <DoNotClickOverlay onClose={() => setShowDoNotClick(false)} />}
+
+        <Navbar onDoNotClick={() => setShowDoNotClick(true)} />
         <Sidebar />
         
         <main className="relative z-10">

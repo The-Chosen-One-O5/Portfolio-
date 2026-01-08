@@ -1,7 +1,97 @@
-import React from 'react';
+import React, { useState, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 
+// Helper to generate random number
+const random = (min: number, max: number) => Math.random() * (max - min) + min;
+
+// Helper to generate a jagged crack path
+const generateCrackPath = (width: number, height: number) => {
+  const startX = random(0, width);
+  const startY = random(0, height);
+  let path = `M ${startX} ${startY}`;
+  
+  const segments = Math.floor(random(3, 6));
+  let currentX = startX;
+  let currentY = startY;
+
+  for (let i = 0; i < segments; i++) {
+    currentX += random(-20, 20);
+    currentY += random(-20, 20);
+    path += ` L ${currentX} ${currentY}`;
+  }
+  return path;
+};
+
 const About: React.FC = () => {
+  const [clickCount, setClickCount] = useState(0);
+  const [cracks, setCracks] = useState<string[]>([]);
+  const [isExploded, setIsExploded] = useState(false);
+  const [isShaking, setIsShaking] = useState(false);
+  const [particles, setParticles] = useState<Array<{id: number, tx: string, ty: string, rot: string, x: number, y: number, w: number, h: number}>>([]);
+  
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const MAX_CLICKS = 5;
+
+  const handleButtonClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+
+    if (isExploded) return;
+
+    // Trigger Shake
+    setIsShaking(true);
+    setTimeout(() => setIsShaking(false), 500);
+
+    const newCount = clickCount + 1;
+    setClickCount(newCount);
+
+    // Add visual cracks
+    if (buttonRef.current) {
+       const rect = buttonRef.current.getBoundingClientRect();
+       const newCrack = generateCrackPath(rect.width, rect.height);
+       setCracks(prev => [...prev, newCrack]);
+    }
+
+    // Explosion Threshold
+    if (newCount >= MAX_CLICKS) {
+      triggerExplosion();
+    }
+  };
+
+  const triggerExplosion = () => {
+    if (!buttonRef.current) return;
+    
+    const rect = buttonRef.current.getBoundingClientRect();
+    const particleCount = 30;
+    const newParticles = [];
+
+    // Generate particles
+    for (let i = 0; i < particleCount; i++) {
+        // Random starting positions within the button
+        const startX = random(0, rect.width);
+        const startY = random(0, rect.height);
+        
+        // Random trajectories
+        const tx = `${random(-150, 150)}px`;
+        const ty = `${random(-150, 150)}px`;
+        const rot = `${random(-720, 720)}deg`;
+        
+        // Random sizes for debris
+        const w = random(4, 12);
+        const h = random(4, 12);
+
+        newParticles.push({
+            id: i,
+            tx, ty, rot,
+            x: startX,
+            y: startY,
+            w, h
+        });
+    }
+
+    setParticles(newParticles);
+    setIsExploded(true);
+  };
+
   return (
     <section id="about" className="py-16 max-w-5xl mx-auto px-6">
        {/* Section Header */}
@@ -30,9 +120,55 @@ const About: React.FC = () => {
                      At 17, I've already launched multiple apps ranging from productivity tools to language learning platforms.
                 </p>
                 
-                 <a href="#contact" className="inline-flex items-center gap-2 px-6 py-2 border border-primary text-header hover:bg-primary/10 transition-colors w-fit mt-4">
-                    Read more <ArrowRight size={16} />
-                 </a>
+                 <div className="mt-4 relative h-12 w-48">
+                    {!isExploded ? (
+                        <button 
+                            ref={buttonRef}
+                            onClick={handleButtonClick}
+                            className={`
+                                relative overflow-hidden inline-flex items-center gap-2 px-6 py-2 
+                                border border-primary text-header transition-colors select-none
+                                hover:bg-primary/10
+                                ${isShaking ? 'animate-shake-hard' : ''}
+                            `}
+                        >
+                            <span>Read more</span>
+                            <ArrowRight size={16} />
+                            
+                            {/* Cracks Overlay */}
+                            <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible">
+                                {cracks.map((d, i) => (
+                                    <path 
+                                        key={i} 
+                                        d={d} 
+                                        stroke="rgb(var(--color-primary))" 
+                                        strokeWidth="1.5" 
+                                        fill="none" 
+                                    />
+                                ))}
+                            </svg>
+                        </button>
+                    ) : (
+                        /* Particle Explosion System */
+                        <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
+                            {particles.map((p) => (
+                                <div
+                                    key={p.id}
+                                    className="absolute bg-primary particle"
+                                    style={{
+                                        left: p.x,
+                                        top: p.y,
+                                        width: `${p.w}px`,
+                                        height: `${p.h}px`,
+                                        '--tx': p.tx,
+                                        '--ty': p.ty,
+                                        '--rot': p.rot,
+                                    } as React.CSSProperties}
+                                ></div>
+                            ))}
+                        </div>
+                    )}
+                 </div>
             </div>
 
             {/* Right Side Graphic */}
