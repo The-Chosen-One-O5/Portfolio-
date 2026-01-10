@@ -27,7 +27,7 @@ const Projects: React.FC = () => {
               <img 
                 src={project.image} 
                 alt={project.title} 
-                className="w-full h-full object-cover filter md:grayscale md:group-hover:grayscale-0 transition-all duration-500"
+                className="w-full h-full object-cover filter transition-all duration-500"
               />
               <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
             </div>

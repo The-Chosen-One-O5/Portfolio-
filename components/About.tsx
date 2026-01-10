@@ -179,7 +179,7 @@ const About: React.FC = () => {
                         <img 
                            src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=500&q=80"
                            alt="Shakthinathan - Vibe Coder"
-                           className="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500"
+                           className="w-full h-full object-cover filter transition-all duration-500"
                         />
                         <div className="absolute inset-0 bg-primary/10 mix-blend-overlay opacity-50 group-hover:opacity-0 transition-opacity"></div>
                     </div>
