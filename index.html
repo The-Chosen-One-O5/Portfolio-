@@ -105,9 +105,17 @@
   </head>
   <body>
     <div id="root">
-      <div style="display: flex; justify-content: center; align-items: center; height: 100vh; color: #ABB2BF; font-family: sans-serif;">
-        Loading Portfolio...
+      <div style="display: flex; justify-content: center; align-items: center; height: 100vh; color: #ABB2BF; font-family: sans-serif; flex-direction: column; gap: 1rem;">
+        <div style="width: 40px; height: 40px; border: 3px solid #ABB2BF33; border-top: 3px solid #ABB2BF; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+        <div>Loading Portfolio...</div>
+        <div style="font-size: 12px; opacity: 0.7;">Please wait while the app initializes</div>
       </div>
+      <style>
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+      </style>
     </div>
     <script type="module" src="/src/index.tsx"></script>
   </body>
