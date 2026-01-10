@@ -30,7 +30,7 @@ export const PROJECTS: Project[] = [
     tags: ["React", "AI", "Tailwind", "Productivity"],
     link: "https://ultrafocusmode.vercel.app/",
     featured: true,
-    image: "https://picsum.photos/seed/ultra/600/400"
+    image: "/ultrafocusmode.jpg"
   },
   {
     title: "TecaNotes",
@@ -38,7 +38,7 @@ export const PROJECTS: Project[] = [
     tags: ["TypeScript", "Next.js", "Notes"],
     link: "https://tecanotes.vercel.app/",
     featured: true,
-    image: "https://picsum.photos/seed/teca/600/400"
+    image: "/tecanotes.jpg"
   },
   {
     title: "Sanskrit Chat",
@@ -46,7 +46,7 @@ export const PROJECTS: Project[] = [
     tags: ["AI", "NLP", "Education", "Sanskrit"],
     link: "https://sanskrit-chat.vercel.app/",
     featured: true,
-    image: "https://picsum.photos/seed/sanskrit/600/400"
+    image: "/sanskritchat.jpg"
   },
   {
     title: "Nelvly",
@@ -54,7 +54,7 @@ export const PROJECTS: Project[] = [
     tags: ["Frontend", "UX/UI", "Vercel"],
     link: "https://nelvly.vercel.app/",
     featured: false,
-    image: "https://picsum.photos/seed/nelvly/600/400"
+    image: "/nelvly.jpg"
   },
   {
     title: "Lofi Fun",
@@ -62,7 +62,7 @@ export const PROJECTS: Project[] = [
     tags: ["Music", "Audio API", "Chill"],
     link: "https://lofifun.vercel.app/",
     featured: false,
-    image: "https://picsum.photos/seed/lofi/600/400"
+    image: "/lofifun.jpg"
   },
   {
     title: "Image Gen AI",
@@ -70,7 +70,7 @@ export const PROJECTS: Project[] = [
     tags: ["AI Generation", "React", "API Integration"],
     link: "https://shakthinathan-img-gen.vercel.app/",
     featured: true,
-    image: "https://picsum.photos/seed/imggen/600/400"
+    image: "/shakthinathanaiimagegen.png"
   }
 ];
 
