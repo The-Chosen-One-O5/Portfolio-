@@ -26,7 +26,7 @@ const Footer: React.FC = () => {
       </div>
       
       <div className="text-center text-secondary text-xs mt-8">
-        © Copyright 2024. Made by Shakthinathan
+        © Copyright 2026. Made by Shakthinathan
       </div>
     </footer>
   );
