@@ -8,6 +8,7 @@ import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import DoNotClickOverlay from './components/DoNotClickOverlay';
+import AstronautMascot from './components/AstronautMascot';
 
 const App: React.FC = () => {
   const [showDoNotClick, setShowDoNotClick] = useState(false);
@@ -38,6 +39,9 @@ const App: React.FC = () => {
         </main>
         
         <Footer />
+        
+        {/* Floating Astronaut Mascot - Always on top */}
+        <AstronautMascot />
     </div>
   );
 };
