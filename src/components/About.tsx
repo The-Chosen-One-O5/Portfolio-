@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { HapticPresets } from '../utils/haptics';
 
 // Helper to generate random number
 const random = (min: number, max: number) => Math.random() * (max - min) + min;
@@ -37,6 +38,9 @@ const About: React.FC = () => {
 
     if (isExploded) return;
 
+    // Haptic feedback on click
+    HapticPresets.click();
+
     // Trigger Shake
     setIsShaking(true);
     setTimeout(() => setIsShaking(false), 500);
@@ -59,7 +63,10 @@ const About: React.FC = () => {
 
   const triggerExplosion = () => {
     if (!buttonRef.current) return;
-    
+
+    // Heavy impact for explosion moment
+    HapticPresets.impact();
+
     const rect = buttonRef.current.getBoundingClientRect();
     const particleCount = 30;
     const newParticles = [];
@@ -69,12 +76,12 @@ const About: React.FC = () => {
         // Random starting positions within the button
         const startX = random(0, rect.width);
         const startY = random(0, rect.height);
-        
+
         // Random trajectories
         const tx = `${random(-150, 150)}px`;
         const ty = `${random(-150, 150)}px`;
         const rot = `${random(-720, 720)}deg`;
-        
+
         // Random sizes for debris
         const w = random(4, 12);
         const h = random(4, 12);
