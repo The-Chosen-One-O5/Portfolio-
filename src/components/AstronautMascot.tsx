@@ -192,14 +192,9 @@ const AstronautMascot: React.FC = () => {
         touchAction: 'none'
       }}
     >
-      {/* 
-        Replace the src below with your actual Lottie JSON URL
-        Get this from your LottieFiles download - it should be a direct JSON link
-        Example: src="https://assets.lottiefiles.com/packages/lf20_abc123def.json"
-      */}
       <lottie-player
         ref={playerRef}
-        src="https://assets.lottiefiles.com/packages/lf20_placeholder.json" // TODO: Replace with your actual Lottie JSON URL
+        src="https://lottie.host/e20d7988-af6f-4872-ac0b-03748f3b3699/wqap1NQ2ru.lottie"
         background="transparent"
         speed="0.7"
         loop
