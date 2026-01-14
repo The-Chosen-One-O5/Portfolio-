@@ -1,6 +1,7 @@
 import React from 'react';
 import { QUOTE } from '../constants';
 import { MessageSquareQuote, Cpu } from 'lucide-react';
+import { HapticPresets } from '../utils/haptics';
 
 const Hero: React.FC = () => {
   const scrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -32,9 +33,10 @@ const Hero: React.FC = () => {
             At 17, I'm exploring the intersection of human creativity and artificial intelligence.
           </p>
           
-          <a 
-            href="#contact" 
+          <a
+            href="#contact"
             onClick={scrollToContact}
+            onPointerDown={HapticPresets.click}
             className="inline-block px-6 py-2 border border-primary text-header hover:bg-primary/10 transition-colors font-medium mt-4 cursor-pointer"
           >
             Contact me !!

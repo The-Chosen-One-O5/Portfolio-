@@ -1,5 +1,6 @@
 import React from 'react';
 import { SKILLS } from '../constants';
+import { HapticPresets } from '../utils/haptics';
 
 const Skills: React.FC = () => {
   return (
@@ -35,7 +36,11 @@ const Skills: React.FC = () => {
               </h3>
               <div className="p-2 text-secondary flex flex-wrap gap-2">
                 {skillGroup.items.map((item) => (
-                   <span key={item} className="hover:text-primary transition-colors cursor-default">
+                   <span
+                     key={item}
+                     onPointerEnter={HapticPresets.vibe}
+                     className="hover:text-primary transition-colors cursor-pointer"
+                   >
                      {item}
                    </span>
                 ))}

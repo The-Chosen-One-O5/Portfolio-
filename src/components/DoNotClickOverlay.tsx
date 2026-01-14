@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { HapticPresets } from '../utils/haptics';
 
 interface Props {
   onClose: () => void;
@@ -75,11 +76,12 @@ const DoNotClickOverlay: React.FC<Props> = ({ onClose }) => {
   if (showFinal) {
     return (
       <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white text-black animate-in fade-in duration-500">
-         <button 
+         <button
             onClick={onClose}
+            onPointerDown={HapticPresets.flowSuccess}
             className="px-10 py-5 bg-black text-white text-2xl font-bold rounded-lg shadow-2xl hover:scale-105 transition-transform"
          >
-            GO BACK
+             GO BACK
          </button>
       </div>
     );

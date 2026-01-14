@@ -1,11 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Github, Twitter, Linkedin } from 'lucide-react';
+import { getHapticsEnabled, setHapticsEnabled, HapticPresets } from '../utils/haptics';
 
 const Footer: React.FC = () => {
+  const [hapticsEnabled, setHapticsState] = useState(getHapticsEnabled());
+
+  const toggleHaptics = () => {
+    const newState = !hapticsEnabled;
+    setHapticsState(newState);
+    setHapticsEnabled(newState);
+    HapticPresets.click();
+  };
+
   return (
     <footer className="border-t border-secondary/30 py-8 bg-background">
       <div className="max-w-5xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-        
+
         <div className="text-center md:text-left space-y-2">
             <div className="flex items-center justify-center md:justify-start gap-2 font-bold text-header">
                 <div className="w-4 h-4 border border-header bg-primary"></div>
@@ -24,9 +34,27 @@ const Footer: React.FC = () => {
             </div>
         </div>
       </div>
-      
-      <div className="text-center text-secondary text-xs mt-8">
-        © Copyright 2026. Made by Shakthinathan
+
+      <div className="text-center text-secondary text-xs mt-8 space-y-1">
+        <div className="flex items-center justify-center gap-2">
+            <span>Haptics:</span>
+            <button
+              onClick={toggleHaptics}
+              className={`px-3 py-1 rounded border transition-all ${
+                hapticsEnabled
+                  ? 'border-primary text-primary bg-primary/10'
+                  : 'border-secondary text-secondary hover:border-primary'
+              }`}
+            >
+              {hapticsEnabled ? 'ON' : 'OFF'}
+            </button>
+        </div>
+        <div>
+            Haptics best on Android • Visual vibes everywhere
+        </div>
+        <div>
+            © Copyright 2026. Made by Shakthinathan
+        </div>
       </div>
     </footer>
   );
