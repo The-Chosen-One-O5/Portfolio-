@@ -192,7 +192,7 @@ const AstronautMascot: React.FC = () => {
         touchAction: 'none'
       }}
     >
-      <lottie-player
+      <dotlottie-wc
         ref={playerRef}
         src="https://lottie.host/e20d7988-af6f-4872-ac0b-03748f3b3699/wqap1NQ2ru.lottie"
         background="transparent"
