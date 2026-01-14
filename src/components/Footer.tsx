@@ -50,9 +50,6 @@ const Footer: React.FC = () => {
             </button>
         </div>
         <div>
-            Haptics best on Android • Visual vibes everywhere
-        </div>
-        <div>
             © Copyright 2026. Made by Shakthinathan
         </div>
       </div>
