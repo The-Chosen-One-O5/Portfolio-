@@ -18,9 +18,7 @@ const Projects: React.FC = () => {
             if (!observedProjects.has(index)) {
               setObservedProjects((prev) => new Set([...prev, index]));
               // Gentle vibe when project comes into center view
-              safeHaptic(() => {
-                if (navigator.vibrate) navigator.vibrate(6);
-              });
+              HapticPresets.vibe();
             }
           }
         });
@@ -52,9 +50,7 @@ const Projects: React.FC = () => {
     // Vibe when within ~80px of card center
     if (distance < 80 && hoveredProject !== index) {
       setHoveredProject(index);
-      safeHaptic(() => {
-        if (navigator.vibrate) navigator.vibrate(6);
-      });
+      HapticPresets.vibe();
     }
   };
 
