@@ -62,7 +62,17 @@ export const getHapticsEnabled = (): boolean => hapticsEnabled;
  */
 export const safeHaptic = (fn: () => void): void => {
   if (hapticsEnabled && 'vibrate' in navigator) {
-    fn();
+    // Check for user activation if supported by the browser to avoid console warnings.
+    // Chrome/Chromium browsers support document.hasUserActivation.
+    try {
+      const doc = document as any;
+      if ('hasUserActivation' in doc && !doc.hasUserActivation) {
+        return;
+      }
+      fn();
+    } catch (e) {
+      // Silently fail if haptics are blocked or not supported
+    }
   }
 };
 

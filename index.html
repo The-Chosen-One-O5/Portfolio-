@@ -105,6 +105,18 @@
       .particle {
         animation: fly-away 0.8s ease-out forwards;
       }
+
+      #astronaut-mascot {
+        position: fixed;
+        bottom: 40px;
+        right: 40px;
+        width: 120px;
+        height: 120px;
+        z-index: 9999;
+        cursor: grab;
+        user-select: none;
+        touch-action: none; /* prevents mobile scroll interference */
+      }
     </style>
   </head>
   <body>
